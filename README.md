@@ -53,7 +53,7 @@ Needs Python 3.10 or newer. No other packages are needed except `pytest` for the
 
 ```bash
 python3 demo.py          # runs the end-to-end demo on the sample data
-python3 -m pytest -q     # runs the tests (6 passed)
+python3 -m pytest -q     # runs the tests (7 passed)
 ```
 
 ## Demo output
@@ -62,8 +62,8 @@ python3 -m pytest -q     # runs the tests (6 passed)
 line 2  menu-01   allow            looks fine
 line 3  menu-02   allow            looks fine
 line 4  promo-07  hold_for_review  URL shortener hides the real destination; moves to a new domain
-line 5  pay-01    hold_for_review  high-abuse TLD; moves to a new domain; credential-style path
-line 6  pay-02    block            look-alike of cafebrava.com; moves to a new domain
+line 5  pay-01    block            high-abuse TLD; uses the brand 'cafebrava' on another domain; moves to a new domain; credential-style path
+line 6  pay-02    block            look-alike of cafebrava.com; uses the brand 'cafebrava' on another domain; moves to a new domain
 line 7  wifi-01   block            not https; raw IP address; moves to a new domain
 line 8  menu-02   reject           duplicate code_id
 

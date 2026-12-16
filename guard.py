@@ -49,6 +49,10 @@ def score_change(old_url, new_url, trusted_domains):
     for t in trusted_domains | {old_reg}:
         if new_reg != t and (skeleton(new_reg) == skeleton(t) or edit_distance(new_reg, t) <= 2):
             score += 50; reasons.append(f"look-alike of {t}"); break
+    for t in trusted_domains | {old_reg}:
+        brand = t.split(".")[0]
+        if len(brand) >= 4 and brand in new_reg and new_reg != t:
+            score += 30; reasons.append(f"uses the brand '{brand}' on another domain"); break
     if new_reg != old_reg and new_reg not in trusted_domains:
         score += 15; reasons.append("moves to a new domain")
     if re.search(r"login|verify|wallet|password|account-update", new_url, re.I):

@@ -20,3 +20,7 @@ def test_helpers():
 def test_bulk_duplicates_and_invalid():
     res = validate_bulk("code_id,old_url,new_url\na,https://acme.com,https://acme.com/x\na,https://acme.com,https://acme.com/y\nb,https://acme.com,notaurl\n", T)
     assert [r["action"] for r in res] == ["allow", "reject", "reject"]
+
+def test_brand_on_other_domain_blocked():
+    r = score_change("https://acme.com/pay", "https://acme-pay.xyz/login", T)
+    assert r["action"] == "block" and any("brand" in x for x in r["reasons"])
